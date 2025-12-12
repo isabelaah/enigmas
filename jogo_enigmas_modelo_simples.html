@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jogo de Enigmas — 50 Níveis</title>
+  <style>
+    body{background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;padding:20px}
+    .box{max-width:600px;width:100%;background:#111;padding:25px;border-radius:10px;box-shadow:0 0 20px #000}
+    h1{margin-top:0;font-size:26px;text-align:center}
+    .level{display:none}
+    .level.active{display:block}
+    input{width:100%;padding:12px;font-size:16px;border:1px solid #555;border-radius:5px;background:#000;color:#fff;margin-top:10px}
+    button{margin-top:10px;width:100%;padding:12px;background:#0ff;color:#000;font-weight:bold;border:0;border-radius:5px;cursor:pointer;font-size:16px}
+    .hint{opacity:.8;margin-top:10px;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Jogo de Enigmas — 50 Níveis</h1>
+
+    <!-- container dinâmico -->
+    <div id="game"></div>
+  </div>
+
+<script>
+// ============================
+// LISTA DE 50 NÍVEIS EDITÁVEIS
+// ============================
+// Cada nível: { pergunta: "...", resposta: "..." }
+
+const niveis = [];
+for(let i=1;i<=50;i++){
+  niveis.push({
+    pergunta: `Enigma do nível ${i} — edite aqui.`,
+    resposta: `resposta${i}` // troque pela sua senha
+  });
+}
+
+// ============================
+// GERAÇÃO AUTOMÁTICA DO HTML
+// ============================
+
+const game = document.getElementById("game");
+let html = "";
+
+niveis.forEach((n, idx) => {
+  html += `
+    <div class="level" id="lvl${idx}">
+      <h3>Nível ${idx+1}</h3>
+      <div class="hint">${n.pergunta}</div>
+      <input id="inp${idx}" placeholder="Digite a resposta...">
+      <button onclick="check(${idx})">OK</button>
+    </div>
+  `;
+});
+
+game.innerHTML = html;
+
+document.getElementById("lvl0").classList.add("active");
+
+// ============================
+// FUNÇÃO DE VERIFICAÇÃO
+// ============================
+
+function check(i){
+  const input = document.getElementById("inp"+i).value.trim().toLowerCase();
+  const certo = niveis[i].resposta.toLowerCase();
+
+  if(input === certo){
+    // avançar
+    document.getElementById("lvl"+i).classList.remove("active");
+    if(i+1 < niveis.length){
+      document.getElementById("lvl"+(i+1)).classList.add("active");
+    } else {
+      alert("Parabéns! Você completou todos os 50 níveis!");
+    }
+  } else {
+    alert("Não acredite nas mentiras dele...");
+  }
+}
+</script>
+</body>
+</html>
